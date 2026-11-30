@@ -1,0 +1,9 @@
+# Local secrets — never commit. Copy the *.example files and fill them in.
+doctor_app/lib/secrets.dart
+best_web_server/secrets.h
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
