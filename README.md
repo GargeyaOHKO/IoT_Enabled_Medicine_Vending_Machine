@@ -5,16 +5,28 @@ An IoT medicine vending machine, built as our Innovative Product Development (IP
 
 ## Demo
 
-| Final machine | First prototype (3× speed) |
+**[Watch the full demonstration (54 seconds)](docs/media/full-demonstration.mp4)**
+
+| Time | What happens |
+| --- | --- |
+| 0:00 | The doctor signs in to the app |
+| 0:09 | The doctor fills in the patient's details and adds two medicines |
+| 0:32 | The app generates an OTP after the prescription is submitted |
+| 0:35 | The patient receives the OTP by SMS |
+| 0:38 | The patient enters the OTP on the keypad |
+| 0:50 | The machine dispenses the medicines |
+| 0:52 | The patient collects them from the tray |
+
+| Final machine (half speed) | First prototype (3× speed) |
 | :---: | :---: |
-| [![Walkaround of the finished vending machine with nine spiral dispensers, an OLED screen and a keypad](docs/media/final-machine-demo.gif)](docs/media/final-machine-demo.mp4) | [![A cardboard prototype's motorised wire spiral pushing out strips of tablets](docs/media/prototype-dispensing-demo.gif)](docs/media/prototype-dispensing-demo.mp4) |
-| May 2025 · [full video](docs/media/final-machine-demo.mp4) | July 2024 · [full video](docs/media/prototype-dispensing-demo.mp4) |
+| <a href="docs/media/full-demonstration.mp4"><img src="docs/media/final-machine-demo.gif" alt="Front view of the vending machine: a key is pressed on the keypad, then a strip of tablets falls into the collection tray" width="300"></a> | [![A cardboard prototype's motorised wire spiral pushing out strips of tablets](docs/media/prototype-dispensing-demo.gif)](docs/media/prototype-dispensing-demo.mp4) |
+| May 2025 · [full demonstration](docs/media/full-demonstration.mp4) | July 2024 · [full video](docs/media/prototype-dispensing-demo.mp4) |
 
 | Entering the OTP | Keypad and OLED |
 | :---: | :---: |
 | <img src="docs/media/otp-entry.jpg" alt="Pressing a key on the vending machine's keypad, with medicines loaded in the spirals" width="380"> | <img src="docs/media/keypad-closeup.jpg" alt="Close-up of the keypad and OLED screen beside the loaded spirals" width="320"> |
 
-The videos have no sound.
+The videos have no sound. Faces and private details are blurred in the full demonstration.
 
 ## How it works
 
