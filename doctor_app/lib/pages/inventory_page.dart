@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:doctor_app/inventory_provider.dart';
+import 'package:doctor_app/providers/inventory_provider.dart';
 
-class InventoryInfo extends StatelessWidget {
+class InventoryPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final inventory = context.watch<InventoryProvider>().inventory;

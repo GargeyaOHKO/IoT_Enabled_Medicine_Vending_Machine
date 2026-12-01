@@ -5,26 +5,25 @@ import 'dart:convert';
 import 'dart:math';
 import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
-import 'package:doctor_app/inventory_provider.dart';
+import 'package:doctor_app/providers/inventory_provider.dart';
 import 'package:doctor_app/secrets.dart';
 
 enum Gender { male, female }
 
-class PrescriptionFormWidget extends StatefulWidget {
-  const PrescriptionFormWidget({super.key});
+class PrescriptionFormPage extends StatefulWidget {
+  const PrescriptionFormPage({super.key});
 
   @override
-  _PrescriptionFormWidgetState createState() => _PrescriptionFormWidgetState();
+  _PrescriptionFormPageState createState() => _PrescriptionFormPageState();
 }
 
-class _PrescriptionFormWidgetState extends State<PrescriptionFormWidget> {
+class _PrescriptionFormPageState extends State<PrescriptionFormPage> {
   final _formKey = GlobalKey<FormState>();
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _ageController = TextEditingController();
   final TextEditingController _doctorController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
   List<Medicine> _medicines = [Medicine(name: '')];
-  String userId = "";
 
   final List<String> _allMeds = [
     'Cetrizine',
@@ -56,7 +55,7 @@ class _PrescriptionFormWidgetState extends State<PrescriptionFormWidget> {
     super.dispose();
   }
 
-  // Fisher Yates Method to generate a 4-digit OTP
+  // Fisher Yates Method to generate a 6-digit OTP
   String generateOtp() {
     List<int> digits = List.generate(10, (index) => index);
     Random random = Random();
@@ -182,48 +181,13 @@ class _PrescriptionFormWidgetState extends State<PrescriptionFormWidget> {
           child: ListView(
             padding: const EdgeInsets.all(12.0),
             children: [
-              // TextFormField(
-              //   controller: _nameController,
-              //   decoration: const InputDecoration(labelText: 'Name'),
-              //   validator: (value) {
-              //     if (value == null || value.isEmpty) {
-              //       return 'Please enter your name';
-              //     }
-              //     return null;
-              //   },
-              // ),
               const Text("Prescription Form", style: TextStyle(fontSize: 25, color: Colors.purple),),
               const SizedBox(height: 10,),
               _buildTextFormField(_nameController, 'Name'),
               const SizedBox(height: 10,),
-              // TextFormField(
-              //   controller: _ageController,
-              //   decoration: const InputDecoration(labelText: 'Age'),
-              //   keyboardType: TextInputType.number,
-              //   validator: (value) {
-              //     if (value == null || value.isEmpty) {
-              //       return 'Please enter your age';
-              //     }
-              //     return null;
-              //   },
-              // ),
               _buildTextFormField(_ageController, 'Age', keyboardType: TextInputType.number),
               const SizedBox(height: 10,),
 
-              // TextFormField(
-              //   controller: _phoneController,
-              //   decoration: const InputDecoration(labelText: 'Phone Number'),
-              //   keyboardType: TextInputType.number,
-              //   validator: (value) {
-              //     if (value == null || value.isEmpty) {
-              //       return 'Please enter your phone number';
-              //     }
-              //     if (!RegExp(r'^\+?[0-9]{10,15}$').hasMatch(value)) {
-              //       return 'Please enter a valid phone number';
-              //     }
-              //     return null;
-              //   },
-              // ),
               _buildTextFormField(
                 _phoneController, 
                 'Phone Number',
@@ -241,7 +205,6 @@ class _PrescriptionFormWidgetState extends State<PrescriptionFormWidget> {
               const SizedBox(height: 10,),
               Row(
                 children: <Widget>[
-                  // const Expanded(child: Text("Gender:      ")),
                   const Text("Gender", style: TextStyle(fontSize: 18.0),),
                   Expanded(
                     child: ListTile(
@@ -353,25 +316,11 @@ class _PrescriptionFormWidgetState extends State<PrescriptionFormWidget> {
                   onPressed: () {
                     setState(() {
                       _medicines.add(Medicine(name: ''));
-                      const SizedBox(height: 10,);
                     });
                   },
                   child: const Text('Add Medicine', style: TextStyle(color: Colors.blue),),
                 ),
               const SizedBox(height: 10),
-              // TextFormField(
-              //   controller: _doctorController,
-              //   decoration: const InputDecoration(labelText: 'Doctor'),
-              //   validator: (value) {
-              //     if (value == null || value.isEmpty) {
-              //       return 'Please enter doctor\'s name';
-              //     }
-              //     return null;
-              //   },
-              // ),
-              // _buildTextFormField(_doctorController, 'Doctor'),
-              // const SizedBox(height: 10),
-
 
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
@@ -383,7 +332,6 @@ class _PrescriptionFormWidgetState extends State<PrescriptionFormWidget> {
                 onPressed: () async {
                   if (_formKey.currentState != null && _formKey.currentState!.validate()) {
                     String otp = generateOtp();
-                    // String otp = "354921";
                     try {
                       await sendOtpViaTwilio(
                           _nameController.text, otp, _phoneController.text);

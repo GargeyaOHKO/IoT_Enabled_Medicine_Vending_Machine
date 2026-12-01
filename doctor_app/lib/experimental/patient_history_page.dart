@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:doctor_app/database/database_helper.dart';
+import 'package:doctor_app/experimental/database_helper.dart';
 
-class PatientInfo extends StatefulWidget {
-  const PatientInfo({super.key});
+class PatientHistoryPage extends StatefulWidget {
+  const PatientHistoryPage({super.key});
 
   @override
-  _PatientInfoState createState() => _PatientInfoState();
+  _PatientHistoryPageState createState() => _PatientHistoryPageState();
 }
 
-class _PatientInfoState extends State<PatientInfo> {
+class _PatientHistoryPageState extends State<PatientHistoryPage> {
   DatabaseHelper dbHelper = DatabaseHelper();
   List<Map<String, dynamic>> formDataList = [];
 

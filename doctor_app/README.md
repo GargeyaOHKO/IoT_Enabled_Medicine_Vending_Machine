@@ -1,16 +1,24 @@
-# doctor_app
+# Medify (doctor app)
 
-A new Flutter project.
+The Flutter app doctors use with the [OTP-based medicine dispenser](../README.md). Doctors sign in, fill in a prescription and check the medicine stock. Submitting a prescription texts an OTP to the patient and sends the prescription to the ESP32.
 
-## Getting Started
+For setup, see [Doctor app (Flutter)](../README.md#2-doctor-app-flutter) in the main README. The app won't build until you create `lib/secrets.dart` from `lib/secrets.example.dart`.
 
-This project is a starting point for a Flutter application.
+## Code layout
 
-A few resources to get you started if this is your first Flutter project:
+| Path | What it is |
+| --- | --- |
+| `lib/main.dart` | App entry point |
+| `lib/pages/` | App screens |
+| `lib/providers/` | Shared app state (medicine inventory) |
+| `lib/experimental/` | Experiments the app doesn't use |
+| `assets/ipd.json` | Doctor list used for sign-in |
+| `test/` | Widget tests |
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Tests
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+The tests also need `lib/secrets.dart`, but its values can be left empty.
+
+```bash
+flutter test
+```

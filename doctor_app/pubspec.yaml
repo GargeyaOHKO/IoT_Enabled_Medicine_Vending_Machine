@@ -1,5 +1,5 @@
 name: doctor_app
-description: "A new Flutter project."
+description: "Medify: the doctor app for the OTP-based medicine dispenser."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -35,6 +35,7 @@ dependencies:
   appwrite: ^13.0.0
   mqtt_client: ^9.6.0
   lottie: ^2.6.0
+  provider: ^6.1.1
   flutter:
     sdk: flutter
 
@@ -47,7 +48,6 @@ dev_dependencies:
   flutter_launcher_icons: ^0.13.1
   flutter_test:
     sdk: flutter
-  provider: ^6.1.1
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is

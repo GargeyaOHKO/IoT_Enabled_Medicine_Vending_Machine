@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'inventory_info.dart'; 
-import 'doctor_sign_inpage.dart';   
+import 'doctor_sign_in_page.dart';
+import 'inventory_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -21,7 +21,7 @@ class HomePage extends StatelessWidget {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => const DoctorSignInpage()),
+                  MaterialPageRoute(builder: (context) => const DoctorSignInPage()),
                 );
               },
             ),
@@ -31,7 +31,7 @@ class HomePage extends StatelessWidget {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => InventoryInfo()),
+                  MaterialPageRoute(builder: (context) => InventoryPage()),
                 );
               },
             ),

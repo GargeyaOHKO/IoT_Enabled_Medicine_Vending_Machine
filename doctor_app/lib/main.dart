@@ -1,4 +1,4 @@
-import 'package:doctor_app/inventory_provider.dart';
+import 'package:doctor_app/providers/inventory_provider.dart';
 import 'package:doctor_app/pages/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';

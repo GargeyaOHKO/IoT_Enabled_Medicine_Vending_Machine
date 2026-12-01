@@ -1,17 +1,16 @@
 import 'dart:convert';
-import 'package:doctor_app/pages/prescription_form.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:doctor_app/Utils/loading_screen.dart';
+import 'package:doctor_app/pages/loading_page.dart';
 
-class DoctorSignInpage extends StatefulWidget {
-  const DoctorSignInpage({super.key});
+class DoctorSignInPage extends StatefulWidget {
+  const DoctorSignInPage({super.key});
 
   @override
   _DoctorSignInPageState createState() => _DoctorSignInPageState();
 }
 
-class _DoctorSignInPageState extends State<DoctorSignInpage> {
+class _DoctorSignInPageState extends State<DoctorSignInPage> {
   final _formKey = GlobalKey<FormState>();
   String _name = '';
   String _regno = '';
@@ -22,24 +21,6 @@ class _DoctorSignInPageState extends State<DoctorSignInpage> {
     super.initState();
     _loadDoctorData();
   }
-
-  void loading(BuildContext context) {
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => LoadingScreen(),
-      ),
-    );
-
-    Future.delayed(Duration(seconds: 3), () {
-      if (context.mounted) {
-      Navigator.of(context).pop();
-      Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => const PrescriptionFormWidget()),
-      );
-    }
-    });
-  }
-
 
   Future<void> _loadDoctorData() async {
     try {
@@ -74,7 +55,7 @@ class _DoctorSignInPageState extends State<DoctorSignInpage> {
 
     if (match) {
       Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => LoadingScreen()),
+        MaterialPageRoute(builder: (_) => const LoadingPage()),
       );
     } else {
       showDialog(

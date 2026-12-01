@@ -1,9 +1,13 @@
 # Local secrets — never commit. Copy the *.example files and fill them in.
-doctor_app/lib/secrets.dart
-best_web_server/secrets.h
+secrets.dart
+secrets.h
 .env
 .env.*
 !.env.example
 
 # Node
 node_modules/
+
+# Raw phone photos and videos: large, and may contain GPS data.
+# Publish cleaned copies in docs/media/ instead.
+/IMG_*

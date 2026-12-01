@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mqtt_client/mqtt_client.dart';
 import 'package:mqtt_client/mqtt_server_client.dart';
 
-class MQTTservice {
+class MqttService {
   late MqttServerClient client;
   String topic = 'prescription/medicine';
 
@@ -42,22 +42,22 @@ class MQTTservice {
   }
 }
 
-class SendDataToESP32 extends StatefulWidget {
+class MqttSenderPage extends StatefulWidget {
   final String jsonData;
 
-  const SendDataToESP32({super.key, required this.jsonData});
+  const MqttSenderPage({super.key, required this.jsonData});
 
   @override
-  _SendDataToESP32State createState() => _SendDataToESP32State();
+  _MqttSenderPageState createState() => _MqttSenderPageState();
 }
 
-class _SendDataToESP32State extends State<SendDataToESP32> {
-  late MQTTservice mqttService;
+class _MqttSenderPageState extends State<MqttSenderPage> {
+  late MqttService mqttService;
 
   @override
   void initState() {
     super.initState();
-    mqttService = MQTTservice();
+    mqttService = MqttService();
     mqttService.connect();  // Connect to MQTT broker
   }
 

@@ -4,26 +4,14 @@
 #include <Adafruit_SSD1306.h>
 #include <WebServer.h>
 #include <ArduinoJson.h>
-#include <ESP32Servo.h>
 #include <Wire.h>
 #include <Keypad.h>
 #include <Adafruit_PWMServoDriver.h>
 #include <set>
-#include <esp_task_wdt.h>
-#include <qrcode.h>
+#include <string>
+#include <unordered_map>
 #include "secrets.h"  // gitignored; copy secrets.example.h to secrets.h
 
-#define OLEDDISPLAY
-#define ser1 1
-#define ser2 2
-#define ser3 3
-#define ser4 4
-#define ser5 5
-#define ser6 6
-#define ser7 7
-#define ser8 8
-#define ser9 9
-#define SERVO_MIN 125
 #define SERVO_MAX 410
 #define SCREEN_WIDTH 128 
 #define SCREEN_HEIGHT 64
@@ -31,7 +19,6 @@
 #define SCREEN_ADDRESS 0x3C
 
 Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
-// QRcode qrcode (&display);
 
 const char* ssid = WIFI_SSID;
 const char* password = WIFI_PASSWORD;
@@ -41,10 +28,8 @@ String enteredOTP = "";
 std::unordered_map<std::string, int> medmap;
 std::unordered_map<int, std::set<int>> otpmednum;
 std::unordered_map<int, int> otpbill;
-std::unordered_map<int, std::string> servocon;
 
 Adafruit_PWMServoDriver pwm = Adafruit_PWMServoDriver(0x40);
-int pwma[10];
 
 const byte rows = 4;
 const byte cols = 4;
@@ -68,9 +53,6 @@ void sweepservo(int num) {
     Serial.print("Rotating Servo: ");
     Serial.println(num);
 
-    // int pulse = map(150, 0, 180, SERVO_MIN, SERVO_MAX);
-    // pwm.setPWM(num, 0, pulse);
-    
     pwm.setPWM(num, 0, SERVO_MAX);
     delay(1500);
     pwm.setPWM(num, 0, 0);
@@ -150,16 +132,6 @@ void setup() {
     medmap["Flavocip 200"] = 8;
     medmap["Diclogen"] = 9;
 
-    servocon[1] = "ser1";
-    servocon[2] = "ser2";
-    servocon[3] = "ser3";
-    servocon[4] = "ser4";
-    servocon[5] = "ser5";
-    servocon[6] = "ser6";
-    servocon[7] = "ser7";
-    servocon[8] = "ser8";
-    servocon[9] = "ser9";
-        
     Serial.println("\nConnected to Wi-Fi");
     Serial.println(WiFi.localIP());
 

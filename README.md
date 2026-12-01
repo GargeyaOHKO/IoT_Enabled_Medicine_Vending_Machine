@@ -20,14 +20,14 @@ An automated medicine dispenser that hands out a patient's prescription only aft
 
 | Path | What it is |
 | --- | --- |
-| [best_web_server/best_web_server.ino](best_web_server/best_web_server.ino) | ESP32 firmware: Wi-Fi web server, keypad, OLED and servo control |
+| [firmware/medicine_dispenser/](firmware/medicine_dispenser/) | ESP32 firmware: Wi-Fi web server, keypad, OLED and servo control |
 | [doctor_app/](doctor_app/) | Flutter app for doctors (the "Medify" app) |
-| [doctor_app/lib/pages/prescription_form.dart](doctor_app/lib/pages/prescription_form.dart) | Prescription form, OTP generation, Twilio SMS, bill and the POST to the ESP32 |
-| [doctor_app/lib/pages/doctor_sign_inpage.dart](doctor_app/lib/pages/doctor_sign_inpage.dart) | Doctor sign-in against `ipd.json` |
-| [doctor_app/lib/inventory_provider.dart](doctor_app/lib/inventory_provider.dart) | In-memory stock for each medicine (starts at 7 of each) |
-| [doctor_app/lib/pages/inventory_info.dart](doctor_app/lib/pages/inventory_info.dart) | Inventory screen with a reset button for each medicine |
-| [doctor_app/lib/send otp/send_otp_to_patient.js](doctor_app/lib/send%20otp/send_otp_to_patient.js) | Optional Node/Express server with a `POST /send-otp` endpoint, for sending the SMS from a server instead of the app |
-| [doctor_app/lib/send_data_to_esp32.dart](doctor_app/lib/send_data_to_esp32.dart), [send_json_file.dart](doctor_app/lib/send_json_file.dart), [database/](doctor_app/lib/database/), [pages/patient_info.dart](doctor_app/lib/pages/patient_info.dart) | Experimental code (MQTT transport, a test JSON sender, SQLite patient history). None of it is used by the main flow. |
+| [doctor_app/lib/pages/](doctor_app/lib/pages/) | App screens: home, doctor sign-in, loading, prescription form and inventory |
+| [doctor_app/lib/pages/prescription_form_page.dart](doctor_app/lib/pages/prescription_form_page.dart) | Prescription form, OTP generation, Twilio SMS, bill and the POST to the ESP32 |
+| [doctor_app/lib/providers/inventory_provider.dart](doctor_app/lib/providers/inventory_provider.dart) | In-memory stock for each medicine (starts at 7 of each) |
+| [doctor_app/lib/experimental/](doctor_app/lib/experimental/) | Experiments the app doesn't use: MQTT transport, a test JSON sender and SQLite patient history |
+| [otp_server/](otp_server/) | Optional Node/Express server with a `POST /send-otp` endpoint, for sending the SMS from a server instead of the app |
+| [docs/](docs/) | System flowchart |
 
 ## Hardware
 
@@ -55,18 +55,18 @@ Medicine names must match exactly in the app and the firmware.
 | 8 | Flavocip 200 | 200 |
 | 9 | Diclogen | 160 |
 
-To add or rename a medicine, change all of these together: `medmap` in `setup()` in the firmware, `_allMeds` and `generateBill()` in `prescription_form.dart`, and the map in `inventory_provider.dart`.
+To add or rename a medicine, change all of these together: `medmap` in `setup()` in the firmware, `_allMeds` and `generateBill()` in `prescription_form_page.dart`, and the map in `inventory_provider.dart`.
 
 ## Setup
 
 ### 1. ESP32 firmware
 
-Arduino libraries you need: **ESP32 board support**, **Adafruit GFX**, **Adafruit SSD1306**, **Adafruit PWM Servo Driver**, **ArduinoJson** (v6), **Keypad**, **ESP32Servo** and **QRCode**.
+Arduino libraries you need: **ESP32 board support**, **Adafruit GFX**, **Adafruit SSD1306**, **Adafruit PWM Servo Driver**, **ArduinoJson** (v6) and **Keypad**.
 
-1. Open [best_web_server/best_web_server.ino](best_web_server/best_web_server.ino) in the Arduino IDE.
+1. Open [firmware/medicine_dispenser/medicine_dispenser.ino](firmware/medicine_dispenser/medicine_dispenser.ino) in the Arduino IDE.
 2. Create your local secrets file and add your Wi-Fi network details. `secrets.h` is gitignored.
    ```bash
-   cp best_web_server/secrets.example.h best_web_server/secrets.h
+   cp firmware/medicine_dispenser/secrets.example.h firmware/medicine_dispenser/secrets.h
    ```
    ```cpp
    #define WIFI_SSID     "your-ssid"
@@ -98,14 +98,15 @@ You need the Flutter SDK with Dart `>=3.4.3`.
 
 ### 3. (Optional) OTP server in Node
 
-[send_otp_to_patient.js](doctor_app/lib/send%20otp/send_otp_to_patient.js) is a small Express server that sends the OTP SMS from a backend instead of from the app:
+[otp_server/server.js](otp_server/server.js) is a small Express server that sends the OTP SMS from a backend instead of from the app.
 
-It reads its Twilio credentials from the environment variables `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` and `TWILIO_NUMBER`. [.env.example](doctor_app/lib/send%20otp/.env.example) lists them. If any of them is missing, the server exits on startup.
+It reads its Twilio credentials from the environment variables `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` and `TWILIO_NUMBER`. [.env.example](otp_server/.env.example) lists them. If any of them is missing, the server exits on startup.
 
 ```bash
+cd otp_server
 npm install express twilio
 export TWILIO_ACCOUNT_SID=AC... TWILIO_AUTH_TOKEN=... TWILIO_NUMBER=+1...
-node "doctor_app/lib/send otp/send_otp_to_patient.js"
+node server.js
 # POST http://localhost:3000/send-otp  {"phone": "+91...", "otp": "123456"}
 ```
 
@@ -139,7 +140,7 @@ The firmware only reads `otp`, `bill` and `medicines[].name`.
 
 ### `GET /get`
 
-After a successful dispense, returns the servo channel numbers for the last OTP entered, for example `{"medicines":[1,2]}`.
+Available after the first successful dispense. It's meant to return the servo channel numbers for the OTP just used, for example `{"medicines":[1,2]}`. The firmware clears the entered OTP before it can answer, so for now it normally returns an empty list.
 
 ## Using the keypad
 
