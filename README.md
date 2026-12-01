@@ -17,9 +17,9 @@ An IoT medicine vending machine, built as our Innovative Product Development (IP
 | 0:50 | The machine dispenses the medicines |
 | 0:52 | The patient collects them from the tray |
 
-| Final machine (half speed) | First prototype (3× speed) |
+| Final machine: OTP to medicine | First prototype (3× speed) |
 | :---: | :---: |
-| <a href="docs/media/full-demonstration.mp4"><img src="docs/media/final-machine-demo.gif" alt="Front view of the vending machine: a key is pressed on the keypad, then a strip of tablets falls into the collection tray" width="300"></a> | [![A cardboard prototype's motorised wire spiral pushing out strips of tablets](docs/media/prototype-dispensing-demo.gif)](docs/media/prototype-dispensing-demo.mp4) |
+| <a href="docs/media/full-demonstration.mp4"><img src="docs/media/final-machine-demo.gif" alt="The app generates an OTP, the patient shows it on their phone and types it on the keypad, then the machine drops two strips of tablets" width="300"></a> | [![A cardboard prototype's motorised wire spiral pushing out strips of tablets](docs/media/prototype-dispensing-demo.gif)](docs/media/prototype-dispensing-demo.mp4) |
 | May 2025 · [full demonstration](docs/media/full-demonstration.mp4) | July 2024 · [full video](docs/media/prototype-dispensing-demo.mp4) |
 
 | Entering the OTP | Keypad and OLED |
