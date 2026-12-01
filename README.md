@@ -1,10 +1,25 @@
-# OTP-based Medicine Dispenser
+# OTP-Based Medicine Vending Machine
 
-An automated medicine dispenser that hands out a patient's prescription only after they enter a one-time password (OTP). A doctor fills in a prescription in a Flutter app. The app texts a 6-digit OTP to the patient through Twilio and sends the prescription to an ESP32 over Wi-Fi. When the patient types the OTP on the dispenser's keypad, the ESP32 turns the servos for each prescribed medicine and releases them.
+An IoT medicine vending machine, built as our Innovative Product Development (IPD) project. It aims to cut waiting times and make medicines easier to get. The machine hands out a patient's prescription only after they enter a one-time password (OTP). A doctor fills in a prescription in a Flutter app. The app texts a 6-digit OTP to the patient through Twilio and sends the prescription to an ESP32 over Wi-Fi. When the patient types the OTP on the dispenser's keypad, the ESP32 turns the servos for each prescribed medicine and releases them.
+
+## Demo
+
+| Final machine | First prototype (3× speed) |
+| :---: | :---: |
+| [![Walkaround of the finished vending machine with nine spiral dispensers, an OLED screen and a keypad](docs/media/final-machine-demo.gif)](docs/media/final-machine-demo.mp4) | [![A cardboard prototype's motorised wire spiral pushing out strips of tablets](docs/media/prototype-dispensing-demo.gif)](docs/media/prototype-dispensing-demo.mp4) |
+| May 2025 · [full video](docs/media/final-machine-demo.mp4) | July 2024 · [full video](docs/media/prototype-dispensing-demo.mp4) |
+
+| Entering the OTP | Keypad and OLED |
+| :---: | :---: |
+| <img src="docs/media/otp-entry.jpg" alt="Pressing a key on the vending machine's keypad, with medicines loaded in the spirals" width="380"> | <img src="docs/media/keypad-closeup.jpg" alt="Close-up of the keypad and OLED screen beside the loaded spirals" width="320"> |
+
+The videos have no sound.
 
 ## How it works
 
 ![System flowchart: the doctor app sends the OTP to the patient's phone and the prescription to the ESP32 dispenser, which turns the servos once the OTP is validated](docs/flowchart.png)
+
+This is the final design. The [earlier design diagrams](#earlier-design-diagrams) are further down.
 
 1. **Doctor sign-in.** The doctor enters their name and registration number. The app checks them against the bundled registry in [doctor_app/assets/ipd.json](doctor_app/assets/ipd.json).
 2. **Prescription.** The doctor enters the patient's name, age, phone number and gender, then picks up to 9 medicines from the supported list.
@@ -25,9 +40,7 @@ An automated medicine dispenser that hands out a patient's prescription only aft
 | [doctor_app/lib/pages/](doctor_app/lib/pages/) | App screens: home, doctor sign-in, loading, prescription form and inventory |
 | [doctor_app/lib/pages/prescription_form_page.dart](doctor_app/lib/pages/prescription_form_page.dart) | Prescription form, OTP generation, Twilio SMS, bill and the POST to the ESP32 |
 | [doctor_app/lib/providers/inventory_provider.dart](doctor_app/lib/providers/inventory_provider.dart) | In-memory stock for each medicine (starts at 7 of each) |
-| [doctor_app/lib/experimental/](doctor_app/lib/experimental/) | Experiments the app doesn't use: MQTT transport, a test JSON sender and SQLite patient history |
-| [otp_server/](otp_server/) | Optional Node/Express server with a `POST /send-otp` endpoint, for sending the SMS from a server instead of the app |
-| [docs/](docs/) | System flowchart |
+| [docs/](docs/) | Diagrams, photos and demo videos |
 
 ## Hardware
 
@@ -94,23 +107,7 @@ You need the Flutter SDK with Dart `>=3.4.3`.
    ```
 3. The phone or emulator running the app must be on the **same network** as the ESP32.
 
-> **Warning:** Put real credentials only in `secrets.dart`, `secrets.h` or `.env`. All three are gitignored. Never put them in the `*.example` templates.
-
-### 3. (Optional) OTP server in Node
-
-[otp_server/server.js](otp_server/server.js) is a small Express server that sends the OTP SMS from a backend instead of from the app.
-
-It reads its Twilio credentials from the environment variables `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` and `TWILIO_NUMBER`. [.env.example](otp_server/.env.example) lists them. If any of them is missing, the server exits on startup.
-
-```bash
-cd otp_server
-npm install express twilio
-export TWILIO_ACCOUNT_SID=AC... TWILIO_AUTH_TOKEN=... TWILIO_NUMBER=+1...
-node server.js
-# POST http://localhost:3000/send-otp  {"phone": "+91...", "otp": "123456"}
-```
-
-The Flutter app doesn't call this server at the moment; it talks to Twilio directly.
+> **Warning:** Put real credentials only in `secrets.dart` and `secrets.h`. Both are gitignored. Never put them in the `*.example` templates.
 
 ## ESP32 API
 
@@ -151,3 +148,20 @@ Available after the first successful dispense. It's meant to return the servo ch
 | `A`–`D`, `*` | Not allowed. The entry is cleared and an error is shown. |
 
 The OLED shows `Incorrect OTP` for an unknown OTP, or a prompt if you press `#` before entering 6 digits.
+
+## Earlier design diagrams
+
+**Process flow (August 2024).** The final firmware keeps prescriptions in memory, so they're lost when it restarts. It doesn't use the database shown here.
+
+![Early process flow: the doctor's Flutter form creates a JSON file and an OTP; the user enters the OTP on a keypad, the matching servos move and the medicines are dispensed](docs/process-flow.png)
+
+**Hardware block diagram (March 2025).** The servo shield is the PCA9685 driver.
+
+![Hardware block diagram: a matrix keypad and the Flutter app connect to the ESP32, which drives several dispensing servos through a servo shield](docs/hardware-block-diagram.png)
+
+## Team
+
+- [GargeyaOHKO](https://github.com/GargeyaOHKO)
+- [adit-smoak](https://github.com/adit-smoak)
+
+The final app and firmware come from the team's [OTP-based-Medicine-Dispenser](https://github.com/adit-smoak/OTP-based-Medicine-Dispenser) repository. Its commit history is included here.

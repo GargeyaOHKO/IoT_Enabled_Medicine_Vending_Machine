@@ -11,7 +11,6 @@ For setup, see [Doctor app (Flutter)](../README.md#2-doctor-app-flutter) in the 
 | `lib/main.dart` | App entry point |
 | `lib/pages/` | App screens |
 | `lib/providers/` | Shared app state (medicine inventory) |
-| `lib/experimental/` | Experiments the app doesn't use |
 | `assets/ipd.json` | Doctor list used for sign-in |
 | `test/` | Widget tests |
 
