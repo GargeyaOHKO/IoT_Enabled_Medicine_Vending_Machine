@@ -1,4 +1,5 @@
-# OTP-Based Medicine Vending Machine
+# IoT_Enabled_Medicine_Vending_Machine
+
 
 An IoT medicine vending machine, built as our Innovative Product Development (IPD) project. It aims to cut waiting times and make medicines easier to get. The machine hands out a patient's prescription only after they enter a one-time password (OTP). A doctor fills in a prescription in a Flutter app. The app texts a 6-digit OTP to the patient through Twilio and sends the prescription to an ESP32 over Wi-Fi. When the patient types the OTP on the dispenser's keypad, the ESP32 turns the servos for each prescribed medicine and releases them.
 
